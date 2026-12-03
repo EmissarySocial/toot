@@ -40,14 +40,13 @@ func TestFormTagsHaveMatchingJSONTags(t *testing.T) {
 				return true
 			}
 
-			// A form array is named "x[]"; its JSON name is plain "x"
-			want := strings.TrimSuffix(form, "[]")
 			name := fieldName(field)
 			checked++
 
+			// A form array is named "x[]"; its JSON name is plain "x"
 			if got, hasJSON := tag.Lookup("json"); !hasJSON {
 				t.Errorf("field %s has form:%q but no json tag", name, form)
-			} else if got != want {
+			} else if want := strings.TrimSuffix(form, "[]"); got != want {
 				t.Errorf("field %s has form:%q but json:%q (want %q)", name, form, got, want)
 			}
 

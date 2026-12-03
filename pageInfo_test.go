@@ -145,14 +145,11 @@ func TestPageInfo_SetHeader_KeepsFilters(t *testing.T) {
 
 	link := header.Get("Link")
 
-	expectedNext := `<https://example.com/api/v1/accounts/1/statuses?max_id=ZZZ&exclude_replies=true&limit=20&only_media=true>; rel="next"`
-	expectedPrev := `<https://example.com/api/v1/accounts/1/statuses?min_id=AAA&exclude_replies=true&limit=20&only_media=true>; rel="prev"`
-
-	if !strings.Contains(link, expectedNext) {
+	if expectedNext := `<https://example.com/api/v1/accounts/1/statuses?max_id=ZZZ&exclude_replies=true&limit=20&only_media=true>; rel="next"`; !strings.Contains(link, expectedNext) {
 		t.Errorf("next link should keep the filters\nwant: %s\ngot:  %s", expectedNext, link)
 	}
 
-	if !strings.Contains(link, expectedPrev) {
+	if expectedPrev := `<https://example.com/api/v1/accounts/1/statuses?min_id=AAA&exclude_replies=true&limit=20&only_media=true>; rel="prev"`; !strings.Contains(link, expectedPrev) {
 		t.Errorf("previous link should keep the filters\nwant: %s\ngot:  %s", expectedPrev, link)
 	}
 

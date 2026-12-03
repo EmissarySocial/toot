@@ -15,9 +15,7 @@ func TestFilter_JSONShape(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	want := `{"id":"1","title":"Politics","context":[],"expires_at":null,"filter_action":"warn","keywords":[],"statuses":[]}`
-
-	if string(encoded) != want {
+	if want := `{"id":"1","title":"Politics","context":[],"expires_at":null,"filter_action":"warn","keywords":[],"statuses":[]}`; string(encoded) != want {
 		t.Errorf("Filter JSON\n got: %s\nwant: %s", encoded, want)
 	}
 }

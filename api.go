@@ -130,13 +130,14 @@ type API[AuthToken ScopesGetter] struct {
 	GetFollowedTags func(AuthToken, txn.GetFollowedTags) ([]object.Tag, PageInfo, error)
 
 	// https://docs.joinmastodon.org/methods/instance/
-	GetInstance                     func(AuthToken, txn.GetInstance) (object.Instance, error)
-	GetInstance_Peers               func(AuthToken, txn.GetInstance_Peers) ([]string, error)
-	GetInstance_Activity            func(AuthToken, txn.GetInstance_Activity) (map[string]any, error)
-	GetInstance_Rules               func(AuthToken, txn.GetInstance_Rules) ([]object.Rule, error)
-	GetInstance_DomainBlocks        func(AuthToken, txn.GetInstance_DomainBlocks) ([]object.DomainBlock, error)
-	GetInstance_ExtendedDescription func(AuthToken, txn.GetInstance_ExtendedDescription) (object.ExtendedDescription, error)
-	GetInstance_V1                  func(AuthToken, txn.GetInstance_V1) (object.Instance_V1, error)
+	GetInstance                      func(AuthToken, txn.GetInstance) (object.Instance, error)
+	GetInstance_Peers                func(AuthToken, txn.GetInstance_Peers) ([]string, error)
+	GetInstance_Activity             func(AuthToken, txn.GetInstance_Activity) (map[string]any, error)
+	GetInstance_Rules                func(AuthToken, txn.GetInstance_Rules) ([]object.Rule, error)
+	GetInstance_DomainBlocks         func(AuthToken, txn.GetInstance_DomainBlocks) ([]object.DomainBlock, error)
+	GetInstance_ExtendedDescription  func(AuthToken, txn.GetInstance_ExtendedDescription) (object.ExtendedDescription, error)
+	GetInstance_TranslationLanguages func(AuthToken, txn.GetInstance_TranslationLanguages) (map[string][]string, error)
+	GetInstance_V1                   func(AuthToken, txn.GetInstance_V1) (object.Instance_V1, error)
 
 	// https://docs.joinmastodon.org/methods/lists/
 	GetLists            func(AuthToken, txn.GetLists) ([]object.List, error)

@@ -30,6 +30,10 @@ const GetInstance_DomainBlocks = Public
 // https://docs.joinmastodon.org/methods/instance/#extended_description
 const GetInstance_ExtendedDescription = Public
 
+// GetInstance_TranslationLanguages is the OAuth scope required by GET /api/v1/instance/translation_languages.
+// https://docs.joinmastodon.org/methods/instance/#translation_languages
+const GetInstance_TranslationLanguages = Public
+
 // GetInstance_V1 is the OAuth scope required by GET /api/v1/instance.
 // https://docs.joinmastodon.org/methods/instance/#v1
 const GetInstance_V1 = Public

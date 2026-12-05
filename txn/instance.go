@@ -42,6 +42,12 @@ type GetInstance_ExtendedDescription struct {
 	Host string `header:"Host"`
 }
 
+// GetInstance_TranslationLanguages is the input for GET /api/v1/instance/translation_languages, which returns map[string][]string.
+// https://docs.joinmastodon.org/methods/instance/#translation_languages
+type GetInstance_TranslationLanguages struct {
+	Host string `header:"Host"`
+}
+
 // GetInstance_V1 is the input for GET /api/v1/instance, which returns Instance_V1.
 // https://docs.joinmastodon.org/methods/instance/#v1
 type GetInstance_V1 struct {

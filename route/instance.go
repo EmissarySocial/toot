@@ -30,6 +30,10 @@ const GetInstance_DomainBlocks = "/api/v1/instance/domain_blocks"
 // https://docs.joinmastodon.org/methods/instance/#extended_description
 const GetInstance_ExtendedDescription = "/api/v1/instance/extended_description"
 
+// GetInstance_TranslationLanguages is the route for GET /api/v1/instance/translation_languages.
+// https://docs.joinmastodon.org/methods/instance/#translation_languages
+const GetInstance_TranslationLanguages = "/api/v1/instance/translation_languages"
+
 // GetInstance_V1 is the route for GET /api/v1/instance.
 // https://docs.joinmastodon.org/methods/instance/#v1
 const GetInstance_V1 = "/api/v1/instance"

@@ -11,16 +11,18 @@ package scope
 const PostStatus = WriteStatuses
 
 // GetStatus is the OAuth scope required by GET /api/v1/statuses/:id.
+// It is Public because Mastodon serves public statuses without a token (since 2.7.0), so the handler decides what an anonymous caller may see.
 // https://docs.joinmastodon.org/methods/statuses/#get
-const GetStatus = ReadStatuses
+const GetStatus = Public
 
 // DeleteStatus is the OAuth scope required by DELETE /api/v1/statuses/:id.
 // https://docs.joinmastodon.org/methods/statuses/#delete
 const DeleteStatus = WriteStatuses
 
 // GetStatus_Context is the OAuth scope required by GET /api/v1/statuses/:id/context.
+// It is Public because Mastodon serves the context of a public status without a token, so the handler decides what an anonymous caller may see.
 // https://docs.joinmastodon.org/methods/statuses/#context
-const GetStatus_Context = ReadStatuses
+const GetStatus_Context = Public
 
 // PostStatus_Translate is the OAuth scope required by POST /api/v1/statuses/:id/translate.
 // https://docs.joinmastodon.org/methods/statuses/#translate

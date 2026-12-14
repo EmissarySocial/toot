@@ -26,7 +26,7 @@ type GetCollection struct {
 	ID   string `param:"id"`
 }
 
-// GetAccount_Collections is the input for GET /api/v1/accounts/:account_id/collections, which returns []Collection.
+// GetAccount_Collections is the input for GET /api/v1/accounts/:account_id/collections, which returns Collections.
 // https://docs.joinmastodon.org/methods/collections/#get_collections
 type GetAccount_Collections struct {
 	Host      string `header:"Host"`
@@ -35,7 +35,7 @@ type GetAccount_Collections struct {
 	Offset    int    `query:"offset"`
 }
 
-// GetAccount_InCollections is the input for GET /api/v1/accounts/:account_id/in_collections, which returns []Collection.
+// GetAccount_InCollections is the input for GET /api/v1/accounts/:account_id/in_collections, which returns Collections.
 // https://docs.joinmastodon.org/methods/collections/#in_collections
 type GetAccount_InCollections struct {
 	Host      string `header:"Host"`

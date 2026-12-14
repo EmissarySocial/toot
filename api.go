@@ -61,8 +61,8 @@ type API[AuthToken ScopesGetter] struct {
 	// https://docs.joinmastodon.org/methods/collections/
 	PostCollection             func(AuthToken, txn.PostCollection) (object.Collection, error)
 	GetCollection              func(AuthToken, txn.GetCollection) (object.CollectionWithAccounts, error)
-	GetAccount_Collections     func(AuthToken, txn.GetAccount_Collections) ([]object.Collection, PageInfo, error)
-	GetAccount_InCollections   func(AuthToken, txn.GetAccount_InCollections) ([]object.Collection, PageInfo, error)
+	GetAccount_Collections     func(AuthToken, txn.GetAccount_Collections) (object.Collections, PageInfo, error)
+	GetAccount_InCollections   func(AuthToken, txn.GetAccount_InCollections) (object.Collections, PageInfo, error)
 	PatchCollection            func(AuthToken, txn.PatchCollection) (object.Collection, error)
 	DeleteCollection           func(AuthToken, txn.DeleteCollection) (struct{}, error)
 	PostCollection_Item        func(AuthToken, txn.PostCollection_Item) (object.CollectionItem, error)

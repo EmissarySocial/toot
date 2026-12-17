@@ -5,6 +5,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"mime/multipart"
 	"path/filepath"
 	"reflect"
 	"strconv"
@@ -85,5 +86,47 @@ func TestRequestOnlyFields_JSONBodyIgnored(t *testing.T) {
 
 	if input.Host != "good.example" || input.ID != "REAL" {
 		t.Errorf("the body must not change Host or ID, got Host=%q ID=%q", input.Host, input.ID)
+	}
+}
+
+// TestUploadFields_NotFromJSON confirms every uploaded-file field is tagged so a JSON body cannot fake one
+func TestUploadFields_NotFromJSON(t *testing.T) {
+
+	types := []any{PatchAccount_UpdateCredentials{}, PostMedia{}}
+	checked := 0
+
+	for _, value := range types {
+
+		valueType := reflect.TypeOf(value)
+
+		for index := range valueType.NumField() {
+
+			field := valueType.Field(index)
+
+			if field.Type != reflect.TypeFor[*multipart.FileHeader]() {
+				continue
+			}
+
+			checked++
+
+			if field.Tag.Get("json") != "-" {
+				t.Errorf("%s.%s: an uploaded file needs json:\"-\"", valueType.Name(), field.Name)
+			}
+		}
+	}
+
+	if checked == 0 {
+		t.Fatal("found no uploaded-file fields to check")
+	}
+
+	// A JSON body naming the file leaves it empty
+	var input PostMedia
+
+	if err := json.Unmarshal([]byte(`{"file":{"Filename":"cat.png","Size":12345}}`), &input); err != nil {
+		t.Fatal(err)
+	}
+
+	if input.File != nil {
+		t.Errorf("a JSON body must not create an uploaded file, got %+v", input.File)
 	}
 }

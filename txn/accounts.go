@@ -35,8 +35,8 @@ type PatchAccount_UpdateCredentials struct {
 	Host         string                `header:"Host" json:"-" form:"-"`
 	DisplayName  *string               `form:"display_name" json:"display_name"`
 	Note         *string               `form:"note" json:"note"`
-	Avatar       *multipart.FileHeader `form:"avatar" json:"avatar"`
-	Header       *multipart.FileHeader `form:"header" json:"header"`
+	Avatar       *multipart.FileHeader `form:"avatar" json:"-"`
+	Header       *multipart.FileHeader `form:"header" json:"-"`
 	Locked       *bool                 `form:"locked" json:"locked"`
 	Bot          *bool                 `form:"bot" json:"bot"`
 	Discoverable *bool                 `form:"discoverable" json:"discoverable"`

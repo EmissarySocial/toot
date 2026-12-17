@@ -13,8 +13,8 @@ import "mime/multipart"
 // https://docs.joinmastodon.org/methods/media/#v2
 type PostMedia struct {
 	Host        string                `header:"Host" json:"-" form:"-"`
-	File        *multipart.FileHeader `form:"file" json:"file"`
-	Thumbnail   *multipart.FileHeader `form:"thumbnail" json:"thumbnail"`
+	File        *multipart.FileHeader `form:"file" json:"-"`
+	Thumbnail   *multipart.FileHeader `form:"thumbnail" json:"-"`
 	Description string                `form:"description" json:"description"`
 	Focus       string                `form:"focus" json:"focus"`
 }

@@ -92,7 +92,7 @@ func (p PageInfo) GetPreviousPage(path string) string {
 		return ""
 	}
 
-	return path + "?min_id=" + url.QueryEscape(p.MinID)
+	return withCursor(path, "min_id", p.MinID)
 }
 
 // GetNextPage returns a URL for the next page of results.
@@ -100,14 +100,26 @@ func (p PageInfo) GetPreviousPage(path string) string {
 func (p PageInfo) GetNextPage(path string) string {
 
 	if p.MaxID != "" {
-		return path + "?max_id=" + url.QueryEscape(p.MaxID)
+		return withCursor(path, "max_id", p.MaxID)
 	}
 
 	if p.Offset != "" {
-		return path + "?offset=" + url.QueryEscape(p.Offset)
+		return withCursor(path, "offset", p.Offset)
 	}
 
 	return ""
+}
+
+// withCursor adds a paging cursor to a path, after any query the path already has
+func withCursor(path string, name string, value string) string {
+
+	separator := "?"
+
+	if strings.Contains(path, "?") {
+		separator = "&"
+	}
+
+	return path + separator + name + "=" + url.QueryEscape(value)
 }
 
 // withFilters adds query parameters to a link that already has its paging cursor.

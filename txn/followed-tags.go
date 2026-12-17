@@ -9,7 +9,7 @@ package txn
 // GetFollowedTags is the input for GET /api/v1/followed_tags, which returns []Tag.
 // https://docs.joinmastodon.org/methods/followed_tags/#get
 type GetFollowedTags struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	SinceID string `query:"since_id"`
 	MinID   string `query:"min_id"`

@@ -9,7 +9,7 @@ package txn
 // GetEndorsements is the input for GET /api/v1/endorsements, which returns []Account.
 // https://docs.joinmastodon.org/methods/endorsements/#get
 type GetEndorsements struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	MinID   string `query:"min_id"`
 	SinceID string `query:"since_id"`

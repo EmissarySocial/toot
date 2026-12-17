@@ -9,7 +9,7 @@ package txn
 // GetGroupedNotifications is the input for GET /api/v2/notifications, which returns GroupedNotificationsResults.
 // https://docs.joinmastodon.org/methods/grouped_notifications/#get-grouped
 type GetGroupedNotifications struct {
-	Host            string   `header:"Host"`
+	Host            string   `header:"Host" json:"-" form:"-"`
 	MaxID           string   `query:"max_id"`
 	SinceID         string   `query:"since_id"`
 	MinID           string   `query:"min_id"`
@@ -30,22 +30,22 @@ func (t GetGroupedNotifications) QueryPage() QueryPage {
 // GetNotificationGroup is the input for GET /api/v2/notifications/:group_key, which returns GroupedNotificationsResults.
 // https://docs.joinmastodon.org/methods/grouped_notifications/#get-notification-group
 type GetNotificationGroup struct {
-	Host           string   `header:"Host"`
-	GroupKey       string   `param:"group_key"`
+	Host           string   `header:"Host" json:"-" form:"-"`
+	GroupKey       string   `param:"group_key" json:"-" form:"-"`
 	SupportedTypes []string `query:"supported_types"`
 }
 
 // PostNotificationGroup_Dismiss is the input for POST /api/v2/notifications/:group_key/dismiss, which returns an empty object.
 // https://docs.joinmastodon.org/methods/grouped_notifications/#dismiss-group
 type PostNotificationGroup_Dismiss struct {
-	Host     string `header:"Host"`
-	GroupKey string `param:"group_key"`
+	Host     string `header:"Host" json:"-" form:"-"`
+	GroupKey string `param:"group_key" json:"-" form:"-"`
 }
 
 // GetGroupedNotifications_UnreadCount is the input for GET /api/v2/notifications/unread_count, which returns NotificationsUnreadCount.
 // https://docs.joinmastodon.org/methods/grouped_notifications/#unread-group-count
 type GetGroupedNotifications_UnreadCount struct {
-	Host         string   `header:"Host"`
+	Host         string   `header:"Host" json:"-" form:"-"`
 	Limit        int64    `query:"limit"`
 	Types        []string `query:"types"`
 	ExcludeTypes []string `query:"exclude_types"`
@@ -56,5 +56,5 @@ type GetGroupedNotifications_UnreadCount struct {
 // PostGroupedNotifications_Clear is the input for POST /api/v2/notifications/clear, which returns an empty object.
 // https://docs.joinmastodon.org/methods/notifications/#clear
 type PostGroupedNotifications_Clear struct {
-	Host string `header:"Host"`
+	Host string `header:"Host" json:"-" form:"-"`
 }

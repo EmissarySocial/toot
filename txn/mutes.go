@@ -9,7 +9,7 @@ package txn
 // GetMutes is the input for GET /api/v1/mutes, which returns []Account.
 // https://docs.joinmastodon.org/methods/mutes/#get
 type GetMutes struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	MinID   string `query:"min_id"`
 	SinceID string `query:"since_id"`

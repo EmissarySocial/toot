@@ -9,7 +9,7 @@ package txn
 // GetFollowRequests is the input for GET /api/v1/follow_requests, which returns []Account.
 // https://docs.joinmastodon.org/methods/follow_requests/#get
 type GetFollowRequests struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	MinID   string `query:"min_id"`
 	SinceID string `query:"since_id"`
@@ -30,13 +30,13 @@ func (t GetFollowRequests) QueryPage() QueryPage {
 // PostFollowRequest_Authorize is the input for POST /api/v1/follow_requests/:account_id/authorize, which returns Relationship.
 // https://docs.joinmastodon.org/methods/follow_requests/#accept
 type PostFollowRequest_Authorize struct {
-	Host      string `header:"Host"`
-	AccountID string `param:"account_id"`
+	Host      string `header:"Host" json:"-" form:"-"`
+	AccountID string `param:"account_id" json:"-" form:"-"`
 }
 
 // PostFollowRequest_Reject is the input for POST /api/v1/follow_requests/:account_id/reject, which returns Relationship.
 // https://docs.joinmastodon.org/methods/follow_requests/#reject
 type PostFollowRequest_Reject struct {
-	Host      string `header:"Host"`
-	AccountID string `param:"account_id"`
+	Host      string `header:"Host" json:"-" form:"-"`
+	AccountID string `param:"account_id" json:"-" form:"-"`
 }

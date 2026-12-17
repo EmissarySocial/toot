@@ -9,7 +9,7 @@ package txn
 // GetTimeline_Public is the input for GET /api/v1/timelines/public, which returns []Status.
 // https://docs.joinmastodon.org/methods/timelines/#public
 type GetTimeline_Public struct {
-	Host      string `header:"Host"`
+	Host      string `header:"Host" json:"-" form:"-"`
 	Local     bool   `query:"local"`
 	Remote    bool   `query:"remote"`
 	OnlyMedia bool   `query:"only_media"`
@@ -33,8 +33,8 @@ func (t GetTimeline_Public) QueryPage() QueryPage {
 // GetTimeline_Hashtag is the input for GET /api/v1/timelines/tag/:hashtag, which returns []Status.
 // https://docs.joinmastodon.org/methods/timelines/#tag
 type GetTimeline_Hashtag struct {
-	Host      string   `header:"Host"`
-	Hashtag   string   `param:"hashtag"`
+	Host      string   `header:"Host" json:"-" form:"-"`
+	Hashtag   string   `param:"hashtag" json:"-" form:"-"`
 	Any       []string `query:"any"`
 	All       []string `query:"all"`
 	None      []string `query:"none"`
@@ -61,7 +61,7 @@ func (t GetTimeline_Hashtag) QueryPage() QueryPage {
 // GetTimeline_Home is the input for GET /api/v1/timelines/home, which returns []Status.
 // https://docs.joinmastodon.org/methods/timelines/#home
 type GetTimeline_Home struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	SinceID string `query:"since_id"`
 	MinID   string `query:"min_id"`
@@ -82,8 +82,8 @@ func (t GetTimeline_Home) QueryPage() QueryPage {
 // GetTimeline_List is the input for GET /api/v1/timelines/list/:list_id, which returns []Status.
 // https://docs.joinmastodon.org/methods/timelines/#list
 type GetTimeline_List struct {
-	Host    string `header:"Host"`
-	ListID  string `param:"list_id"`
+	Host    string `header:"Host" json:"-" form:"-"`
+	ListID  string `param:"list_id" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	SinceID string `query:"since_id"`
 	MinID   string `query:"min_id"`

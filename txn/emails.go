@@ -9,5 +9,5 @@ package txn
 // PostEmailConfirmation is the input for POST /api/v1/email/confirmation, which returns an empty object.
 // https://docs.joinmastodon.org/methods/emails/#confirmation
 type PostEmailConfirmation struct {
-	Host string `header:"Host"`
+	Host string `header:"Host" json:"-" form:"-"`
 }

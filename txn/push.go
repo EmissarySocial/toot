@@ -10,7 +10,7 @@ package txn
 // PostPushSubscription is the input for POST /api/v1/push/subscription, which returns WebPushSubscription.
 // https://docs.joinmastodon.org/methods/push/#create
 type PostPushSubscription struct {
-	Host         string `header:"Host"`
+	Host         string `header:"Host" json:"-" form:"-"`
 	Subscription struct {
 		Endpoint string `form:"endpoint" json:"endpoint"`
 		Keys     struct {
@@ -41,13 +41,13 @@ type PostPushSubscription struct {
 // GetPushSubscription is the input for GET /api/v1/push/subscription, which returns WebPushSubscription.
 // https://docs.joinmastodon.org/methods/push/#get
 type GetPushSubscription struct {
-	Host string `header:"Host"`
+	Host string `header:"Host" json:"-" form:"-"`
 }
 
 // PutPushSubscription is the input for PUT /api/v1/push/subscription, which returns WebPushSubscription.
 // https://docs.joinmastodon.org/methods/push/#update
 type PutPushSubscription struct {
-	Host string `header:"Host"`
+	Host string `header:"Host" json:"-" form:"-"`
 	Data struct {
 		Alerts struct {
 			Mention       bool `form:"mention" json:"mention"`
@@ -70,5 +70,5 @@ type PutPushSubscription struct {
 // DeletePushSubscription is the input for DELETE /api/v1/push/subscription, which returns an empty object.
 // https://docs.joinmastodon.org/methods/push/#delete
 type DeletePushSubscription struct {
-	Host string `header:"Host"`
+	Host string `header:"Host" json:"-" form:"-"`
 }

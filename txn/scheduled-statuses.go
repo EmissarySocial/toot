@@ -9,7 +9,7 @@ package txn
 // GetScheduledStatuses is the input for GET /api/v1/scheduled_statuses, which returns []ScheduledStatus.
 // https://docs.joinmastodon.org/methods/scheduled_statuses/#get
 type GetScheduledStatuses struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	SinceID string `query:"since_id"`
 	MinID   string `query:"min_id"`
@@ -30,21 +30,21 @@ func (t GetScheduledStatuses) QueryPage() QueryPage {
 // GetScheduledStatus is the input for GET /api/v1/scheduled_statuses/:id, which returns ScheduledStatus.
 // https://docs.joinmastodon.org/methods/scheduled_statuses/#get-one
 type GetScheduledStatus struct {
-	Host string `header:"Host"`
-	ID   string `param:"id"`
+	Host string `header:"Host" json:"-" form:"-"`
+	ID   string `param:"id" json:"-" form:"-"`
 }
 
 // PutScheduledStatus is the input for PUT /api/v1/scheduled_statuses/:id, which returns ScheduledStatus.
 // https://docs.joinmastodon.org/methods/scheduled_statuses/#update
 type PutScheduledStatus struct {
-	Host        string `header:"Host"`
-	ID          string `param:"id"`
+	Host        string `header:"Host" json:"-" form:"-"`
+	ID          string `param:"id" json:"-" form:"-"`
 	ScheduledAt string `form:"scheduled_at" json:"scheduled_at"` // ISO 8601 Datetime
 }
 
 // DeleteScheduledStatus is the input for DELETE /api/v1/scheduled_statuses/:id, which returns an empty object.
 // https://docs.joinmastodon.org/methods/scheduled_statuses/#cancel
 type DeleteScheduledStatus struct {
-	Host string `header:"Host"`
-	ID   string `param:"id"`
+	Host string `header:"Host" json:"-" form:"-"`
+	ID   string `param:"id" json:"-" form:"-"`
 }

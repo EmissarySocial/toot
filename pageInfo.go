@@ -23,10 +23,18 @@ func (p PageInfo) SetHeader(header http.Header, path string) {
 		return
 	}
 
+	// RULE: Links are rebuilt from the parsed URL, so a path can never close the <...> or carry a line break,
+	// a username, a password, or a fragment.  An address that does not parse gets no links at all.
+	base, err := url.Parse(path)
+
+	if err != nil {
+		return
+	}
+
 	// Each link supplies its own paging cursor, but keeps the request's other parameters (such as
 	// only_media or exclude_replies) so that the next page is filtered the same way as this one.
-	path, rawQuery, _ := strings.Cut(path, "?")
-	filters, _ := url.ParseQuery(rawQuery)
+	filters, _ := url.ParseQuery(base.RawQuery)
+	path = (&url.URL{Scheme: base.Scheme, Host: base.Host, Path: base.Path, RawPath: base.RawPath}).String()
 
 	for _, cursor := range []string{"max_id", "min_id", "since_id", "offset"} {
 		filters.Del(cursor)

@@ -13,8 +13,7 @@ import (
 	"testing"
 )
 
-// TestRequestOnlyFields_NotFromBody confirms every Host and path-parameter field is tagged so a request
-// body can never set it
+// TestRequestOnlyFields_NotFromBody requires json:"-" and form:"-" on every Host and path-parameter field
 func TestRequestOnlyFields_NotFromBody(t *testing.T) {
 
 	fileSet := token.NewFileSet()
@@ -38,38 +37,40 @@ func TestRequestOnlyFields_NotFromBody(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		{
-			ast.Inspect(file, func(node ast.Node) bool {
+		ast.Inspect(file, func(node ast.Node) bool {
 
-				field, ok := node.(*ast.Field)
+			field, ok := node.(*ast.Field)
 
-				if !ok || field.Tag == nil {
-					return true
-				}
-
-				raw, err := strconv.Unquote(field.Tag.Value)
-
-				if err != nil {
-					t.Fatal(err)
-				}
-
-				tag := reflect.StructTag(raw)
-
-				if tag.Get("header") != "Host" && tag.Get("param") == "" {
-					return true
-				}
-
-				checked++
-
-				if tag.Get("json") != "-" || tag.Get("form") != "-" {
-					t.Errorf("%s: a Host or path field needs json:\"-\" form:\"-\"", fileSet.Position(field.Pos()))
-				}
-
+			if !ok || field.Tag == nil {
 				return true
-			})
-		}
+			}
+
+			// Read the field's struct tag
+			raw, err := strconv.Unquote(field.Tag.Value)
+
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			tag := reflect.StructTag(raw)
+
+			// Skip fields that do come from the body
+			if tag.Get("header") != "Host" && tag.Get("param") == "" {
+				return true
+			}
+
+			checked++
+
+			// RULE: The body binders must skip this field
+			if tag.Get("json") != "-" || tag.Get("form") != "-" {
+				t.Errorf("%s: a Host or path field needs json:\"-\" form:\"-\"", fileSet.Position(field.Pos()))
+			}
+
+			return true
+		})
 	}
 
+	// A scan that matched nothing would pass without testing anything
 	if checked == 0 {
 		t.Fatal("found no Host or path fields to check")
 	}
@@ -89,12 +90,13 @@ func TestRequestOnlyFields_JSONBodyIgnored(t *testing.T) {
 	}
 }
 
-// TestUploadFields_NotFromJSON confirms every uploaded-file field is tagged so a JSON body cannot fake one
+// TestUploadFields_NotFromJSON confirms no uploaded-file field can be read from a JSON body
 func TestUploadFields_NotFromJSON(t *testing.T) {
 
 	types := []any{PatchAccount_UpdateCredentials{}, PostMedia{}}
 	checked := 0
 
+	// RULE: Every uploaded-file field is hidden from the JSON binder
 	for _, value := range types {
 
 		valueType := reflect.TypeOf(value)
@@ -115,6 +117,7 @@ func TestUploadFields_NotFromJSON(t *testing.T) {
 		}
 	}
 
+	// A scan that matched nothing would pass without testing anything
 	if checked == 0 {
 		t.Fatal("found no uploaded-file fields to check")
 	}

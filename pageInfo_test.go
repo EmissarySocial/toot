@@ -163,6 +163,7 @@ func TestPageInfo_SetHeader_KeepsFilters(t *testing.T) {
 // and that a path with a line break writes no header at all
 func TestPageInfo_PathCannotBreakTheLink(t *testing.T) {
 
+	// A path that tries to close the link and open another
 	header := make(http.Header)
 	PageInfo{MaxID: "ZZZ"}.SetHeader(header, `https://example.com/api/v1/x>; rel="evil", <https://evil.example/`)
 
@@ -176,6 +177,7 @@ func TestPageInfo_PathCannotBreakTheLink(t *testing.T) {
 		t.Errorf("the path must not open or close a link of its own, got %q", got)
 	}
 
+	// A path that tries to add a header of its own
 	header = make(http.Header)
 	PageInfo{MaxID: "ZZZ"}.SetHeader(header, "https://example.com/api/v1/x\r\nSet-Cookie: a=b")
 

@@ -15,12 +15,14 @@ import (
 // TestNonNullSlice_MarshalsNilAsArray writes a nil slice as "[]", never "null"
 func TestNonNullSlice_MarshalsNilAsArray(t *testing.T) {
 
+	// Marshal an Account whose slices are all nil
 	result, err := json.Marshal(Account{})
 
 	if err != nil {
 		t.Fatal(err)
 	}
 
+	// Each slice is still present, as an empty array
 	for _, field := range []string{`"fields":[]`, `"emojis":[]`} {
 		if !strings.Contains(string(result), field) {
 			t.Errorf("an empty Account must carry %s", field)
@@ -28,10 +30,11 @@ func TestNonNullSlice_MarshalsNilAsArray(t *testing.T) {
 	}
 }
 
-// TestNonNullSlice_FieldsKeepTheGuarantee refuses a NonNullSlice field that omitempty, omitzero or a
-// pointer would let marshal as missing or "null", which MarshalJSON cannot prevent
+// TestNonNullSlice_FieldsKeepTheGuarantee refuses a NonNullSlice field that is a pointer, or that is
+// tagged omitempty or omitzero
 func TestNonNullSlice_FieldsKeepTheGuarantee(t *testing.T) {
 
+	// The encoder skips or nulls such a field before it ever calls MarshalJSON, so only the declaration can be checked
 	files, err := filepath.Glob("*.go")
 
 	if err != nil {
@@ -52,21 +55,23 @@ func TestNonNullSlice_FieldsKeepTheGuarantee(t *testing.T) {
 
 		ast.Inspect(file, func(node ast.Node) bool {
 
+			// Skip everything but NonNullSlice fields
 			field, isField := node.(*ast.Field)
 
 			if !isField || !strings.Contains(typeText(field.Type), "NonNullSlice") {
 				return true
 			}
 
+			// RULE: No pointers
 			if _, isPointer := field.Type.(*ast.StarExpr); isPointer {
 				t.Errorf("%s: a *NonNullSlice marshals a nil pointer as null", filename)
 			}
 
+			// RULE: No tag that drops an empty value
 			if field.Tag != nil {
 				tag, _ := strconv.Unquote(field.Tag.Value)
-				options := reflect.StructTag(tag).Get("json")
 
-				if strings.Contains(options, "omitempty") || strings.Contains(options, "omitzero") {
+				if options := reflect.StructTag(tag).Get("json"); strings.Contains(options, "omitempty") || strings.Contains(options, "omitzero") {
 					t.Errorf("%s: %q drops an empty NonNullSlice from the JSON", filename, options)
 				}
 			}

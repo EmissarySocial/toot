@@ -7,6 +7,7 @@ func TestPageInfo_CursorAfterQuery(t *testing.T) {
 
 	page := PageInfo{MaxID: "10", MinID: "5"}
 
+	// Check both directions, for a path with and without a query
 	for path, expected := range map[string][2]string{
 		"https://x.example/api/v1/timelines/home":            {"https://x.example/api/v1/timelines/home?max_id=10", "https://x.example/api/v1/timelines/home?min_id=5"},
 		"https://x.example/api/v1/timelines/home?local=true": {"https://x.example/api/v1/timelines/home?local=true&max_id=10", "https://x.example/api/v1/timelines/home?local=true&min_id=5"},
@@ -20,6 +21,7 @@ func TestPageInfo_CursorAfterQuery(t *testing.T) {
 		}
 	}
 
+	// Offset paging follows the same rule
 	offset := PageInfo{Offset: "40"}
 
 	if next := offset.GetNextPage("https://x.example/api/v2/search?q=cats"); next != "https://x.example/api/v2/search?q=cats&offset=40" {

@@ -9,7 +9,7 @@ package txn
 // GetSearch is the input for GET /api/v2/search, which returns Search.
 // https://docs.joinmastodon.org/methods/search/#v2
 type GetSearch struct {
-	Host              string `header:"Host"`
+	Host              string `header:"Host" json:"-" form:"-"`
 	Q                 string `query:"q"`
 	Type              string `query:"type"` // [accounts | hashtags | statuses]
 	Resolve           bool   `query:"resolve"`

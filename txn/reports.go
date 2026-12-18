@@ -9,7 +9,7 @@ package txn
 // PostReport is the input for POST /api/v1/reports, which returns Report.
 // https://docs.joinmastodon.org/methods/reports/#post
 type PostReport struct {
-	Host      string   `header:"Host"`
+	Host      string   `header:"Host" json:"-" form:"-"`
 	AccountID string   `form:"account_id" json:"account_id"`
 	StatusIDs []string `form:"status_ids" json:"status_ids"`
 	Comment   string   `form:"comment" json:"comment"`

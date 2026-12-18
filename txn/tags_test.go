@@ -43,6 +43,14 @@ func TestFormTagsHaveMatchingJSONTags(t *testing.T) {
 			name := fieldName(field)
 			checked++
 
+			// RULE: An uploaded file arrives only as multipart, so its JSON name is "-" (a JSON body could fake one)
+			if isUploadField(field) {
+				if got := tag.Get("json"); got != "-" {
+					t.Errorf("field %s is an uploaded file, so it needs json:\"-\", not json:%q", name, got)
+				}
+				return true
+			}
+
 			// A form array is named "x[]"; its JSON name is plain "x"
 			if got, hasJSON := tag.Lookup("json"); !hasJSON {
 				t.Errorf("field %s has form:%q but no json tag", name, form)
@@ -57,6 +65,23 @@ func TestFormTagsHaveMatchingJSONTags(t *testing.T) {
 	if checked == 0 {
 		t.Fatal("no form-tagged fields found; the parser filter is wrong")
 	}
+}
+
+// isUploadField returns TRUE if the field holds an uploaded file (*multipart.FileHeader)
+func isUploadField(field *ast.Field) bool {
+
+	star, ok := field.Type.(*ast.StarExpr)
+	if !ok {
+		return false
+	}
+
+	selector, ok := star.X.(*ast.SelectorExpr)
+	if !ok {
+		return false
+	}
+
+	pkg, ok := selector.X.(*ast.Ident)
+	return ok && pkg.Name == "multipart" && selector.Sel.Name == "FileHeader"
 }
 
 // fieldName returns a field's name for error messages, or "(embedded)" when it has none.

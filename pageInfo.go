@@ -23,10 +23,18 @@ func (p PageInfo) SetHeader(header http.Header, path string) {
 		return
 	}
 
+	// RULE: Links are rebuilt from the parsed URL, so a path can never close the <...> or carry a line break,
+	// a username, a password, or a fragment.  An address that does not parse gets no links at all.
+	base, err := url.Parse(path)
+
+	if err != nil {
+		return
+	}
+
 	// Each link supplies its own paging cursor, but keeps the request's other parameters (such as
 	// only_media or exclude_replies) so that the next page is filtered the same way as this one.
-	path, rawQuery, _ := strings.Cut(path, "?")
-	filters, _ := url.ParseQuery(rawQuery)
+	filters, _ := url.ParseQuery(base.RawQuery)
+	path = (&url.URL{Scheme: base.Scheme, Host: base.Host, Path: base.Path, RawPath: base.RawPath}).String()
 
 	for _, cursor := range []string{"max_id", "min_id", "since_id", "offset"} {
 		filters.Del(cursor)
@@ -84,7 +92,7 @@ func (p PageInfo) GetPreviousPage(path string) string {
 		return ""
 	}
 
-	return path + "?min_id=" + url.QueryEscape(p.MinID)
+	return withCursor(path, "min_id", p.MinID)
 }
 
 // GetNextPage returns a URL for the next page of results.
@@ -92,14 +100,26 @@ func (p PageInfo) GetPreviousPage(path string) string {
 func (p PageInfo) GetNextPage(path string) string {
 
 	if p.MaxID != "" {
-		return path + "?max_id=" + url.QueryEscape(p.MaxID)
+		return withCursor(path, "max_id", p.MaxID)
 	}
 
 	if p.Offset != "" {
-		return path + "?offset=" + url.QueryEscape(p.Offset)
+		return withCursor(path, "offset", p.Offset)
 	}
 
 	return ""
+}
+
+// withCursor adds a paging cursor to a path, after any query the path already has
+func withCursor(path string, name string, value string) string {
+
+	separator := "?"
+
+	if strings.Contains(path, "?") {
+		separator = "&"
+	}
+
+	return path + separator + name + "=" + url.QueryEscape(value)
 }
 
 // withFilters adds query parameters to a link that already has its paging cursor.

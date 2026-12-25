@@ -9,7 +9,7 @@ package txn
 // GetBookmarks is the input for GET /api/v1/bookmarks, which returns []Status.
 // https://docs.joinmastodon.org/methods/bookmarks/#get
 type GetBookmarks struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	SinceID string `query:"since_id"`
 	MinID   string `query:"min_id"`

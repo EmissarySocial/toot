@@ -13,7 +13,7 @@ const PostMedia = WriteMedia
 
 // GetMedia is the OAuth scope required by GET /api/v1/media/:id.
 // https://docs.joinmastodon.org/methods/media/#get
-const GetMedia = ReadStatuses
+const GetMedia = WriteMedia
 
 // PutMedia is the OAuth scope required by PUT /api/v1/media/:id.
 // https://docs.joinmastodon.org/methods/media/#update

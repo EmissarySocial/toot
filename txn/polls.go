@@ -10,14 +10,14 @@ package txn
 // GetPoll is the input for GET /api/v1/polls/:id, which returns Poll.
 // https://docs.joinmastodon.org/methods/polls/#get
 type GetPoll struct {
-	Host string `header:"Host"`
-	ID   string `param:"id"`
+	Host string `header:"Host" json:"-" form:"-"`
+	ID   string `param:"id" json:"-" form:"-"`
 }
 
 // PostPoll_Votes is the input for POST /api/v1/polls/:id/votes, which returns Poll.
 // https://docs.joinmastodon.org/methods/polls/#vote
 type PostPoll_Votes struct {
-	Host    string `header:"Host"`
-	ID      string `param:"id"`
+	Host    string `header:"Host" json:"-" form:"-"`
+	ID      string `param:"id" json:"-" form:"-"`
 	Choices []int  `json:"choices"`
 }

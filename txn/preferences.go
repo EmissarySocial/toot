@@ -9,5 +9,5 @@ package txn
 // GetPreferences is the input for GET /api/v1/preferences, which returns Preferences.
 // https://docs.joinmastodon.org/methods/preferences/#get
 type GetPreferences struct {
-	Host string `header:"Host"`
+	Host string `header:"Host" json:"-" form:"-"`
 }

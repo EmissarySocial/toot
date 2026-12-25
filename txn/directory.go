@@ -9,7 +9,7 @@ package txn
 // GetDirectory is the input for GET /api/v1/directory, which returns []Account.
 // https://docs.joinmastodon.org/methods/directory/#get
 type GetDirectory struct {
-	Host   string `header:"Host"`
+	Host   string `header:"Host" json:"-" form:"-"`
 	Offset int    `query:"offset"`
 	Limit  int    `query:"limit"`
 	Order  string `query:"order"`

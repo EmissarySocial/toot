@@ -9,7 +9,7 @@ package txn
 // GetFavourites is the input for GET /api/v1/favourites, which returns []Status.
 // https://docs.joinmastodon.org/methods/favourites/#get
 type GetFavourites struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	SinceID string `query:"since_id"`
 	MinID   string `query:"min_id"`

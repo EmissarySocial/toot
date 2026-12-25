@@ -10,7 +10,7 @@ package txn
 // GetConversations is the input for GET /api/v1/conversations, which returns []Conversation.
 // https://docs.joinmastodon.org/methods/conversations/#get
 type GetConversations struct {
-	Host    string `header:"Host"`
+	Host    string `header:"Host" json:"-" form:"-"`
 	MaxID   string `query:"max_id"`
 	SinceID string `query:"since_id"`
 	MinID   string `query:"min_id"`
@@ -31,13 +31,13 @@ func (t GetConversations) QueryPage() QueryPage {
 // DeleteConversation is the input for DELETE /api/v1/conversations/:id, which returns an empty object.
 // https://docs.joinmastodon.org/methods/conversations/#delete
 type DeleteConversation struct {
-	Host string `header:"Host"`
-	ID   string `param:"id"`
+	Host string `header:"Host" json:"-" form:"-"`
+	ID   string `param:"id" json:"-" form:"-"`
 }
 
 // PostConversationRead is the input for POST /api/v1/conversations/:id/read, which returns Conversation.
 // https://docs.joinmastodon.org/methods/conversations/#read
 type PostConversationRead struct {
-	Host string `header:"Host"`
-	ID   string `param:"id"`
+	Host string `header:"Host" json:"-" form:"-"`
+	ID   string `param:"id" json:"-" form:"-"`
 }

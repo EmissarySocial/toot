@@ -132,7 +132,7 @@ type API[AuthToken ScopesGetter] struct {
 	// https://docs.joinmastodon.org/methods/instance/
 	GetInstance                      func(AuthToken, txn.GetInstance) (object.Instance, error)
 	GetInstance_Peers                func(AuthToken, txn.GetInstance_Peers) ([]string, error)
-	GetInstance_Activity             func(AuthToken, txn.GetInstance_Activity) (map[string]any, error)
+	GetInstance_Activity             func(AuthToken, txn.GetInstance_Activity) ([]map[string]any, error)
 	GetInstance_Rules                func(AuthToken, txn.GetInstance_Rules) ([]object.Rule, error)
 	GetInstance_DomainBlocks         func(AuthToken, txn.GetInstance_DomainBlocks) ([]object.DomainBlock, error)
 	GetInstance_ExtendedDescription  func(AuthToken, txn.GetInstance_ExtendedDescription) (object.ExtendedDescription, error)

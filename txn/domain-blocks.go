@@ -9,7 +9,7 @@ package txn
 // GetDomainBlocks is the input for GET /api/v1/domain_blocks, which returns []String.
 // https://docs.joinmastodon.org/methods/domain_blocks/#get
 type GetDomainBlocks struct {
-	Host          string `header:"Host"`
+	Host          string `header:"Host" json:"-" form:"-"`
 	Authorization string `header:"Authorization"`
 	MaxID         string `query:"max_id"`
 	SinceID       string `query:"since_id"`
@@ -31,13 +31,13 @@ func (t GetDomainBlocks) QueryPage() QueryPage {
 // PostDomainBlock is the input for POST /api/v1/domain_blocks, which returns an empty object.
 // https://docs.joinmastodon.org/methods/domain_blocks/#block
 type PostDomainBlock struct {
-	Host   string `header:"Host"`
+	Host   string `header:"Host" json:"-" form:"-"`
 	Domain string `form:"domain" json:"domain"`
 }
 
 // DeleteDomainBlock is the input for DELETE /api/v1/domain_blocks, which returns an empty object.
 // https://docs.joinmastodon.org/methods/domain_blocks/#unblock
 type DeleteDomainBlock struct {
-	Host   string `header:"Host"`
+	Host   string `header:"Host" json:"-" form:"-"`
 	Domain string `form:"domain" json:"domain"`
 }
